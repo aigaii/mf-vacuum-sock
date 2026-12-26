@@ -14,4 +14,4 @@ Three stagings were generated and compared (floor-level side duel, flat poster f
 
 ## How it works
 
-`main.py` copies the bundled `assets/entry.png` (1024×1024 PNG, 407,477 bytes) to `/output/entry.png`, writing via a sibling temp file replaced into place. It verifies the PNG signature, IHDR dimensions, the 1 MiB size limit, and a byte-for-byte match after writing. Set `ENTRY_OUTPUT` to write elsewhere for local testing. No dependencies; run it with `python3 main.py`.
+`main.py` copies the bundled `assets/entry.png` (1024×1024 PNG, 407,477 bytes) to `/output/entry.png`, writing via a sibling temp file replaced into place. It verifies the PNG signature, IHDR dimensions, the 1 MiB size limit, and a byte-for-byte match after writing. A bad destination (empty `ENTRY_OUTPUT`, a directory, an unwritable path) fails with one clear error line and no stray temp file. Set `ENTRY_OUTPUT` to write elsewhere for local testing. No dependencies; run it with `python3 main.py`.
